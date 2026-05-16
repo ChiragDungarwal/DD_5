@@ -2,12 +2,288 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
   <title>Products | Dungarwal Distributors</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ----- ADDITIONAL MOBILE RESPONSIVE STYLES (preserves all existing layout) ----- */
+    /* These styles only enhance responsiveness without changing original design */
+    
+    * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    
+    /* Improved container for all screen sizes */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    
+    /* Top bar - responsive stacking */
+    .top-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    
+    .brand-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    
+    .brand-logos a {
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    /* Navigation - mobile first */
+    .main-nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .nav-toggle {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+    
+    /* Page header responsive */
+    .page-header {
+      text-align: center;
+      padding: 40px 0 30px;
+    }
+    
+    .page-header h1 {
+      font-size: 2.2rem;
+      word-break: break-word;
+    }
+    
+    /* Category toggle buttons - full width on mobile */
+    .category-toggle {
+      width: 100%;
+      justify-content: space-between;
+      padding: 16px 20px;
+      font-size: 1.2rem;
+    }
+    
+    .subcategory-toggle {
+      width: 100%;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+    
+    /* Products grid - responsive columns */
+    .products-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    
+    /* Product cards - touch friendly */
+    .product-card {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 12px;
+    }
+    
+    .product-card:active {
+      transform: scale(0.98);
+    }
+    
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 0.9;
+      object-fit: contain;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f9fa;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .product-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    
+    /* Subcategory content indentation on mobile */
+    .subcategory-content {
+      padding-left: 0;
+    }
+    
+    /* For nested subcategories on mobile */
+    .subcategory .subcategory {
+      margin-left: 12px;
+    }
+    
+    /* Footer responsive */
+    footer {
+      margin-top: 60px;
+    }
+    
+    /* Improve touch targets for toggles */
+    .category-toggle,
+    .subcategory-toggle {
+      min-height: 52px;
+      touch-action: manipulation;
+    }
+    
+    /* Ensure content doesn't overflow */
+    img, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Product card text handling */
+    .product-card h3 {
+      font-size: 1rem;
+      margin: 12px 0 6px;
+      word-break: break-word;
+    }
+    
+    .product-card p {
+      font-size: 0.85rem;
+      color: #555;
+      word-break: break-word;
+    }
+    
+    /* Small device optimizations */
+    @media (max-width: 768px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      
+      .top-bar .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .brand-logos {
+        justify-content: center;
+      }
+      
+      /* Mobile navigation */
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 0;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .nav-toggle {
+        display: block;
+      }
+      
+      .main-nav .container {
+        flex-wrap: wrap;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .page-header p {
+        font-size: 0.95rem;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      
+      .category-toggle {
+        font-size: 1.1rem;
+        padding: 14px 16px;
+      }
+      
+      .subcategory-toggle {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+      }
+      
+      /* Better spacing for nested items */
+      .subcategory .subcategory {
+        margin-left: 8px;
+      }
+      
+      .product-card {
+        padding: 10px;
+      }
+    }
+    
+    /* Tablet landscape improvements */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      }
+    }
+    
+    /* Ensure category content transitions are smooth */
+    .category-content, .subcategory-content {
+      transition: all 0.2s ease;
+    }
+    
+    /* Prevent horizontal scroll */
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+    
+    /* Small phones extra */
+    @media (max-width: 480px) {
+      .page-header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .category-toggle {
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+      
+      .subcategory-toggle {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .product-card h3 {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -67,28 +343,28 @@
           </button>
           <div class="subcategory-content">
             <div class="products-grid">
-              <div class="product-card">
+              <div class="product-card" data-product="dol-starter">
                 <div class="product-image">
                   <img src="images/dol.jpg" alt="DOL Starter">
                 </div>
                 <h3>DOL Starter</h3>
                 <p>Direct-On-Line starter for simple and reliable motor starting applications.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="fasd-starter">
                 <div class="product-image">
                   <img src="images/fasd.png" alt="FASD">
                 </div>
                 <h3>FASD</h3>
                 <p>Fully automatic star-delta starters for efficient pump and motor control.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="motor-starter-panel">
                 <div class="product-image">
                   <img src="images/three-phase-starter-panel.png" alt="Motor Starter Panel">
                 </div>
                 <h3>Motor Starter Panel</h3>
                 <p>SPS DOL and star delta starter panels</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="bk1-starter">
                 <div class="product-image">
                   <img src="images/bk1.png" alt="Bk1 Starter">
                 </div>
@@ -115,12 +391,12 @@
               </button>
               <div class="subcategory-content">
                 <div class="products-grid">
-                  <div class="product-card"><div class="product-image"><img src="images/mccb.jpg" alt="MCCB"></div><h3>MCCB</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/mcb.jpg" alt="MCB"></div><h3>MCB</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/db.jpg" alt="Distribution Box"></div><h3>MCB Distribution Box</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/sdf.jpg" alt="SDF"></div><h3>SDF</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/acb.jpg" alt="ACB"></div><h3>ACB</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/rccb.jpg" alt="RCCB"></div><h3>RCCB</h3></div>
+                  <div class="product-card" data-product="mccb"><div class="product-image"><img src="images/mccb.jpg" alt="MCCB"></div><h3>MCCB</h3></div>
+                  <div class="product-card" data-product="mcb"><div class="product-image"><img src="images/mcb.jpg" alt="MCB"></div><h3>MCB</h3></div>
+                  <div class="product-card" data-product="distribution-box"><div class="product-image"><img src="images/db.jpg" alt="Distribution Box"></div><h3>MCB Distribution Box</h3></div>
+                  <div class="product-card" data-product="sdf"><div class="product-image"><img src="images/sdf.jpg" alt="SDF"></div><h3>SDF</h3></div>
+                  <div class="product-card" data-product="acb"><div class="product-image"><img src="images/acb.jpg" alt="ACB"></div><h3>ACB</h3></div>
+                  <div class="product-card" data-product="rccb"><div class="product-image"><img src="images/rccb.jpg" alt="RCCB"></div><h3>RCCB</h3></div>
                 </div>
               </div>
             </div>
@@ -133,16 +409,16 @@
               </button>
               <div class="subcategory-content">
                 <div class="products-grid">
-                  <div class="product-card"><div class="product-image"><img src="images/minicontactor.jpg" alt="Mini Contactor"></div><h3>Mini Contactors</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/contactor.jpg" alt="Contactor"></div><h3>Contactors</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/special.jpg" alt="Special Contactor"></div><h3>Special Purpose Contactors</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/relay.jpg" alt="Control Relay"></div><h3>Control Relay</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/dccontactor.jpg" alt="DC Contactor"></div><h3>DC Contactors</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/overload.jpg" alt="Overload Relay"></div><h3>Overload Relays</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/mpcb.jpg" alt="MPCB"></div><h3>MPCB</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/EOR.jpg" alt="Electronic Overload Relay"></div><h3>Electronic Overload Relay</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/apfc.jpg" alt="Automatic Power Factor Correction Relay"></div><h3>APFC Relay</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/capacitor.jpg" alt="Power Capacitor"></div><h3>Power Capacitor</h3></div>
+                  <div class="product-card" data-product="mini-contactor"><div class="product-image"><img src="images/minicontactor.jpg" alt="Mini Contactor"></div><h3>Mini Contactors</h3></div>
+                  <div class="product-card" data-product="contactor"><div class="product-image"><img src="images/contactor.jpg" alt="Contactor"></div><h3>Contactors</h3></div>
+                  <div class="product-card" data-product="special-contactor"><div class="product-image"><img src="images/special.jpg" alt="Special Contactor"></div><h3>Special Purpose Contactors</h3></div>
+                  <div class="product-card" data-product="control-relay"><div class="product-image"><img src="images/relay.jpg" alt="Control Relay"></div><h3>Control Relay</h3></div>
+                  <div class="product-card" data-product="dc-contactor"><div class="product-image"><img src="images/dccontactor.jpg" alt="DC Contactor"></div><h3>DC Contactors</h3></div>
+                  <div class="product-card" data-product="overload-relay"><div class="product-image"><img src="images/overload.jpg" alt="Overload Relay"></div><h3>Overload Relays</h3></div>
+                  <div class="product-card" data-product="mpcb"><div class="product-image"><img src="images/mpcb.jpg" alt="MPCB"></div><h3>MPCB</h3></div>
+                  <div class="product-card" data-product="electronic-overload"><div class="product-image"><img src="images/EOR.jpg" alt="Electronic Overload Relay"></div><h3>Electronic Overload Relay</h3></div>
+                  <div class="product-card" data-product="apfc-relay"><div class="product-image"><img src="images/apfc.jpg" alt="Automatic Power Factor Correction Relay"></div><h3>APFC Relay</h3></div>
+                  <div class="product-card" data-product="power-capacitor"><div class="product-image"><img src="images/capacitor.jpg" alt="Power Capacitor"></div><h3>Power Capacitor</h3></div>
                 </div>
               </div>
             </div>
@@ -155,15 +431,15 @@
               </button>
               <div class="subcategory-content">
                 <div class="products-grid">
-                  <div class="product-card"><div class="product-image"><img src="images/control.jpg" alt="Control Devices"></div><h3>Control & Signalling Devices</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/footswitch.jpg" alt="Foot Switch"></div><h3>Foot Switch</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/acbrake.jpg" alt="AC Brake"></div><h3>AC Solenoid & AC Brakes</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/dcbrake.jpg" alt="DC Brake"></div><h3>DC Brakes</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/timer.jpg" alt="Timer"></div><h3>Pneumatic Timers</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/wire.jpg" alt="Wire"></div><h3>Wires & Cables</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/socket.jpg" alt="Socket"></div><h3>Industrial Plug & Socket</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/limit.jpg" alt="Limit Switch"></div><h3>Limit Switch</h3></div>
-                  <div class="product-card"><div class="product-image"><img src="images/ps.jpg" alt="Proximity Sensor"></div><h3>Proximity Sensor</h3></div>
+                  <div class="product-card" data-product="control-devices"><div class="product-image"><img src="images/control.jpg" alt="Control Devices"></div><h3>Control & Signalling Devices</h3></div>
+                  <div class="product-card" data-product="foot-switch"><div class="product-image"><img src="images/footswitch.jpg" alt="Foot Switch"></div><h3>Foot Switch</h3></div>
+                  <div class="product-card" data-product="ac-brake"><div class="product-image"><img src="images/acbrake.jpg" alt="AC Brake"></div><h3>AC Solenoid & AC Brakes</h3></div>
+                  <div class="product-card" data-product="dc-brake"><div class="product-image"><img src="images/dcbrake.jpg" alt="DC Brake"></div><h3>DC Brakes</h3></div>
+                  <div class="product-card" data-product="timer"><div class="product-image"><img src="images/timer.jpg" alt="Timer"></div><h3>Pneumatic Timers</h3></div>
+                  <div class="product-card" data-product="wire"><div class="product-image"><img src="images/wire.jpg" alt="Wire"></div><h3>Wires & Cables</h3></div>
+                  <div class="product-card" data-product="socket"><div class="product-image"><img src="images/socket.jpg" alt="Socket"></div><h3>Industrial Plug & Socket</h3></div>
+                  <div class="product-card" data-product="limit-switch"><div class="product-image"><img src="images/limit.jpg" alt="Limit Switch"></div><h3>Limit Switch</h3></div>
+                  <div class="product-card" data-product="proximity-sensor"><div class="product-image"><img src="images/ps.jpg" alt="Proximity Sensor"></div><h3>Proximity Sensor</h3></div>
                 </div>
               </div>
             </div>
@@ -179,7 +455,7 @@
           </button>
           <div class="subcategory-content">
             <div class="products-grid">
-              <div class="product-card">
+              <div class="product-card" data-product="enclosures">
                 <div class="product-image">
                   <img src="images/enclosure.jpg" alt="Electrical Enclosures">
                 </div>
@@ -208,28 +484,28 @@
           </button>
           <div class="subcategory-content">
             <div class="products-grid">
-              <div class="product-card">
+              <div class="product-card" data-product="ats">
                 <div class="product-image">
                   <img src="images/ats.jpg" alt="ATS">
                 </div>
                 <h3>Automatic Transfer Switch</h3>
                 <p>Seamless switching between mains and generator.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="changeover">
                 <div class="product-image">
                   <img src="images/changeover.jpg" alt="Changeover">
                 </div>
                 <h3>Manual Changeover Switch</h3>
                 <p>Reliable manual power switching solution.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="switch-disconnector">
                 <div class="product-image">
                   <img src="images/switch.jpg" alt="Switch Disconnector">
                 </div>
                 <h3>Switch Disconnectors</h3>
                 <p>Safe isolation and switching devices.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="fuse-switch">
                 <div class="product-image">
                   <img src="images/fuse.jpg" alt="Fuse Switch">
                 </div>
@@ -248,28 +524,28 @@
           </button>
           <div class="subcategory-content">
             <div class="products-grid">
-              <div class="product-card">
+              <div class="product-card" data-product="energy-meter">
                 <div class="product-image">
                   <img src="images/meter.jpg" alt="Energy Meter">
                 </div>
                 <h3>Energy Meters</h3>
                 <p>Accurate measurement of electrical consumption.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="power-analyzer">
                 <div class="product-image">
                   <img src="images/analyzer.jpg" alt="Power Analyzer">
                 </div>
                 <h3>Power Analyzers</h3>
                 <p>Advanced monitoring of electrical parameters.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="monitoring-system">
                 <div class="product-image">
                   <img src="images/monitor.jpg" alt="Monitoring System">
                 </div>
                 <h3>Monitoring Systems</h3>
                 <p>Real-time tracking of power performance.</p>
               </div>
-              <div class="product-card">
+              <div class="product-card" data-product="power-controller">
                 <div class="product-image">
                   <img src="images/controller.jpg" alt="Controller">
                 </div>
@@ -286,7 +562,7 @@
   </div> <!-- Closing container for products-section -->
 </section>
 
-<!-- Footer - MOVED OUTSIDE products-section -->
+<!-- Footer -->
 <footer>
   <div class="container" id="footer-container">
     <!-- Footer will load here -->
@@ -298,15 +574,17 @@
     .then(response => response.text())
     .then(data => {
       document.getElementById('footer-container').innerHTML = data;
+    })
+    .catch(() => {
+      document.getElementById('footer-container').innerHTML = '<p>© Dungarwal Distributors. All rights reserved.</p>';
     });
-</script>
 
-<script>
-  // Product URL mapping
+  // Product URL mapping (preserved)
   const productUrls = {
     'dol-starter': 'dol-starter.html',
     'fasd-starter': 'fasd-starter.html',
     'motor-starter-panel': 'motor-starter-panel.html',
+    'bk1-starter': 'bk1-starter.html',
     'single-phase-pump-panel': 'vfd-panel.html',
     'mccb': 'mccb.html',
     'mcb': 'mcb.html',
@@ -344,7 +622,7 @@
     'power-controller': 'power-controller.html'
   };
 
-  // Enable scroll restoration
+  // Enable scroll restoration (preserved)
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
@@ -353,7 +631,6 @@
   window.addEventListener('beforeunload', () => {
     sessionStorage.setItem('products_scroll_position', window.scrollY);
     
-    // Save expanded categories state
     const expandedCategories = [];
     document.querySelectorAll('.category-content.active').forEach((content, index) => {
       const categoryBtn = content.previousElementSibling;
@@ -364,7 +641,6 @@
     });
     sessionStorage.setItem('products_expanded_categories', JSON.stringify(expandedCategories));
     
-    // Save expanded subcategories state
     const expandedSubcategories = [];
     document.querySelectorAll('.subcategory-content.active').forEach((content) => {
       const subcategoryBtn = content.previousElementSibling;
@@ -376,9 +652,7 @@
     sessionStorage.setItem('products_expanded_subcategories', JSON.stringify(expandedSubcategories));
   });
 
-  // Restore scroll position and expanded states on load
   window.addEventListener('load', () => {
-    // Restore scroll position
     const savedScroll = sessionStorage.getItem('products_scroll_position');
     if (savedScroll) {
       setTimeout(() => {
@@ -386,7 +660,6 @@
       }, 100);
     }
     
-    // Restore expanded categories
     const savedCategories = sessionStorage.getItem('products_expanded_categories');
     if (savedCategories) {
       const categoriesToExpand = JSON.parse(savedCategories);
@@ -398,7 +671,6 @@
       });
     }
     
-    // Restore expanded subcategories
     const savedSubcategories = sessionStorage.getItem('products_expanded_subcategories');
     if (savedSubcategories) {
       const subcategoriesToExpand = JSON.parse(savedSubcategories);
@@ -430,7 +702,7 @@
     });
   });
 
-  // Make product cards clickable - saves scroll position before navigating
+  // Make product cards clickable
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', (e) => {
       e.preventDefault();
@@ -439,10 +711,8 @@
       const productUrl = productUrls[productKey];
       
       if (productUrl) {
-        // Save current scroll position before navigating
         sessionStorage.setItem('products_scroll_position', window.scrollY);
         
-        // Save expanded categories state
         const expandedCategories = [];
         document.querySelectorAll('.category-content.active').forEach((content) => {
           const categoryBtn = content.previousElementSibling;
@@ -453,7 +723,6 @@
         });
         sessionStorage.setItem('products_expanded_categories', JSON.stringify(expandedCategories));
         
-        // Save expanded subcategories state
         const expandedSubcategories = [];
         document.querySelectorAll('.subcategory-content.active').forEach((content) => {
           const subcategoryBtn = content.previousElementSibling;
@@ -464,13 +733,21 @@
         });
         sessionStorage.setItem('products_expanded_subcategories', JSON.stringify(expandedSubcategories));
         
-        // Navigate to product page
         window.location.href = productUrl;
       } else {
         console.warn('No URL mapping found for product:', productKey);
       }
     });
   });
+
+  // Mobile navigation toggle (responsive menu)
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  }
 </script>
 
 </body>
