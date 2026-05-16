@@ -10,14 +10,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* ----- ADDITIONAL MOBILE RESPONSIVE STYLES (preserves all existing layout) ----- */
-    /* These styles only enhance responsiveness without changing original design */
-    
     * {
       max-width: 100%;
       box-sizing: border-box;
     }
     
-    /* Improved container for all screen sizes */
     .container {
       width: 100%;
       max-width: 1280px;
@@ -27,7 +24,6 @@
       padding-right: 20px;
     }
     
-    /* Top bar - responsive stacking */
     .top-bar .container {
       display: flex;
       flex-wrap: wrap;
@@ -47,7 +43,6 @@
       align-items: center;
     }
     
-    /* Navigation - mobile first */
     .main-nav .container {
       display: flex;
       justify-content: space-between;
@@ -68,7 +63,6 @@
       padding: 8px;
     }
     
-    /* Page header responsive */
     .page-header {
       text-align: center;
       padding: 40px 0 30px;
@@ -79,7 +73,6 @@
       word-break: break-word;
     }
     
-    /* Category toggle buttons - full width on mobile */
     .category-toggle {
       width: 100%;
       justify-content: space-between;
@@ -93,14 +86,12 @@
       padding: 12px 16px;
     }
     
-    /* Products grid - responsive columns */
     .products-grid {
       display: grid;
       gap: 20px;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     }
     
-    /* Product cards - touch friendly */
     .product-card {
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -134,35 +125,29 @@
       display: block;
     }
     
-    /* Subcategory content indentation on mobile */
     .subcategory-content {
       padding-left: 0;
     }
     
-    /* For nested subcategories on mobile */
     .subcategory .subcategory {
       margin-left: 12px;
     }
     
-    /* Footer responsive */
     footer {
       margin-top: 60px;
     }
     
-    /* Improve touch targets for toggles */
     .category-toggle,
     .subcategory-toggle {
       min-height: 52px;
       touch-action: manipulation;
     }
     
-    /* Ensure content doesn't overflow */
     img, video, iframe {
       max-width: 100%;
       height: auto;
     }
     
-    /* Product card text handling */
     .product-card h3 {
       font-size: 1rem;
       margin: 12px 0 6px;
@@ -175,7 +160,118 @@
       word-break: break-word;
     }
     
-    /* Small device optimizations */
+    /* Contact section styles (copied from contact page, no Google Map) */
+    .products-contact-section {
+      padding: 60px 0 40px;
+      background: #f8fafc;
+      margin-top: 40px;
+      border-radius: 0;
+    }
+    
+    .products-contact-section .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    
+    .products-contact-section .contact-info h2,
+    .products-contact-section .contact-form h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-weight: 700;
+    }
+    
+    .products-contact-section .contact-info p {
+      color: #475569;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    
+    .products-contact-section .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .products-contact-section .info-item i {
+      width: 44px;
+      height: 44px;
+      background: #eef2ff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .products-contact-section .info-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    
+    .products-contact-section .info-item p {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    
+    .products-contact-section .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .products-contact-section .contact-form input,
+    .products-contact-section .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      background: white;
+    }
+    
+    .products-contact-section .contact-form input:focus,
+    .products-contact-section .contact-form textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .products-contact-section .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .products-contact-section .btn-primary {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .products-contact-section .btn-primary:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.25);
+    }
+    
     @media (max-width: 768px) {
       .container {
         padding-left: 16px;
@@ -191,7 +287,6 @@
         justify-content: center;
       }
       
-      /* Mobile navigation */
       .nav-links {
         display: none;
         width: 100%;
@@ -235,7 +330,6 @@
         padding: 10px 14px;
       }
       
-      /* Better spacing for nested items */
       .subcategory .subcategory {
         margin-left: 8px;
       }
@@ -243,27 +337,42 @@
       .product-card {
         padding: 10px;
       }
+      
+      .products-contact-section {
+        padding: 40px 0 30px;
+      }
+      
+      .products-contact-section .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .products-contact-section .contact-info h2,
+      .products-contact-section .contact-form h2 {
+        font-size: 1.5rem;
+      }
+      
+      .products-contact-section .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
     }
     
-    /* Tablet landscape improvements */
     @media (min-width: 769px) and (max-width: 1024px) {
       .products-grid {
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       }
     }
     
-    /* Ensure category content transitions are smooth */
     .category-content, .subcategory-content {
       transition: all 0.2s ease;
     }
     
-    /* Prevent horizontal scroll */
     body {
       overflow-x: hidden;
       width: 100%;
     }
     
-    /* Small phones extra */
     @media (max-width: 480px) {
       .page-header h1 {
         font-size: 1.5rem;
@@ -562,6 +671,70 @@
   </div> <!-- Closing container for products-section -->
 </section>
 
+<!-- ========== CONTACT SECTION ADDED AT BOTTOM (NO GOOGLE MAP, ONLY ADDRESS & INQUIRY FORM) ========== -->
+<section class="products-contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Let's Connect</h2>
+        <p>Have questions about our products? Need a quote? We're here to help!</p>
+        
+        <div class="info-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <h4>Visit Us</h4>
+            <p>MSB-1, 316-317, New Siyaganj, Patthar Godam Road, Indore, Madhya Pradesh - 452003</p>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h4>Call Us</h4>
+            <p>+91 9950136568, +91 9232067636</p>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h4>Email Us</h4>
+            <p>dungarwaldistributors@gmail.com</p>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>Business Hours</h4>
+            <p>Monday - Saturday: 11:30 AM - 7:00 PM</p>
+            <p>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <h2>Send Inquiry</h2>
+        <form id="inquiryFormProducts">
+          <div class="form-group">
+            <input type="text" id="nameProducts" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="phoneProducts" placeholder="Phone Number" required>
+          </div>
+          <div class="form-group">
+            <textarea id="messageProducts" placeholder="Your Requirement" required></textarea>
+          </div>
+          <button type="button" class="btn-primary" onclick="sendToWhatsAppProducts()">
+            <i class="fab fa-whatsapp"></i> Send on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========== END OF CONTACT SECTION ========== -->
+
 <!-- Footer -->
 <footer>
   <div class="container" id="footer-container">
@@ -622,12 +795,10 @@
     'power-controller': 'power-controller.html'
   };
 
-  // Enable scroll restoration (preserved)
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
 
-  // Save scroll position before leaving
   window.addEventListener('beforeunload', () => {
     sessionStorage.setItem('products_scroll_position', window.scrollY);
     
@@ -683,7 +854,6 @@
     }
   });
 
-  // Category toggle functionality
   document.querySelectorAll('.category-toggle').forEach(button => {
     button.addEventListener('click', () => {
       const content = button.nextElementSibling;
@@ -692,7 +862,6 @@
     });
   });
 
-  // Subcategory toggle functionality
   document.querySelectorAll('.subcategory-toggle').forEach(button => {
     button.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -702,7 +871,6 @@
     });
   });
 
-  // Make product cards clickable
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', (e) => {
       e.preventDefault();
@@ -740,13 +908,39 @@
     });
   });
 
-  // Mobile navigation toggle (responsive menu)
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
       navLinks.classList.toggle('active');
     });
+  }
+
+  // WhatsApp function for products page contact section
+  function sendToWhatsAppProducts() {
+    var name = document.getElementById('nameProducts').value.trim();
+    var phone = document.getElementById('phoneProducts').value.trim();
+    var message = document.getElementById('messageProducts').value.trim();
+    
+    if (name === "" || phone === "" || message === "") {
+      alert("Please fill all fields before sending.");
+      return;
+    }
+    
+    if (phone.length < 10) {
+      alert("Please enter a valid phone number.");
+      return;
+    }
+    
+    var whatsappMessage = "Hello Dungarwal Distributors,%0A" +
+                          "Name: " + encodeURIComponent(name) + "%0A" +
+                          "Phone: " + encodeURIComponent(phone) + "%0A" +
+                          "Requirement: " + encodeURIComponent(message);
+    
+    var whatsappNumber = "919950136568";
+    var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + whatsappMessage;
+    
+    window.open(whatsappUrl, '_blank');
   }
 </script>
 
